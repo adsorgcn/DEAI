@@ -1,4 +1,4 @@
-#iml/0.5/7e29fae7f5ea
+#iml/0.6/ba5fde00dd69
 "::ILANG::v5.0"
 "[TYPE:standalone_author_writing_prompt]"
 "[ID:DEAI-SUN-STANDALONE]"

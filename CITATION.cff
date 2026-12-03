@@ -17,7 +17,7 @@ abstract: >-
   PROFILE extension rewrites or drafts from a supplied, evidence-based author
   profile; the bundled SUN profile is calibrated on the owner's public forum
   posts from 2009 to 2020. Every iLang file lints with the canon validator and
-  ships an IML 0.5 machine form compiled by the reference codec.
+  ships an IML 0.6 machine form compiled by the reference codec.
 type: software
 authors:
   - given-names: "Long Quan"
@@ -27,8 +27,8 @@ authors:
 repository-code: "https://github.com/adsorgcn/DEAI"
 url: "https://github.com/adsorgcn/DEAI"
 license: MIT
-version: "1.6.0"
-date-released: "2026-11-07"
+version: "1.6.1"
+date-released: "2026-12-03"
 keywords:
   - iLang
   - DeAI
@@ -55,4 +55,4 @@ references:
     authors:
       - given-names: "Long Quan"
         family-names: "Zhu"
-    notes: "The .iml.md files in this repository are the IML 0.5 forms of the iLang files, compiled by this codec."
+    notes: "The .iml.md files in this repository are the IML 0.6 forms of the iLang files, compiled by this codec at 0.6.2."
