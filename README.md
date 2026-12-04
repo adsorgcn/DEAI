@@ -1,6 +1,6 @@
 # DeAI
 
-[![DOI](https://zenodo.org/badge/1403191717.svg)](https://zenodo.org/badge/latestdoi/1403191717)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24028757.svg)](https://doi.org/10.5281/zenodo.24028757)
 
 默认 MARK 模式把 AI 初稿改成带你自己声音的文字。保底层删套话、调节奏、标出该由你亲自写的位置，只标，不替你写。基调层先算这篇大概率谁读，再把整篇的基调、案例和引文定到那个读者身上：读者在市井，就用最直白的话和人人见过的场面；读者在高知，就引诗词典故。指纹是方言，不是脏字。
 
@@ -25,7 +25,7 @@ PROFILE 扩展支持显式请求：依据有来源的作者画像改写文字，
 
 SUN 画像 1.1 用本人 2009 至 2020 年在赚客论坛的全部公开发言校准（去掉转载后约 48 万字原创文字），并保留本人历史消息与本人修订稿的证据。它不证明跨作者唯一性。画像缺失时会如实说明；历史对话里的经历、数字和具体事实不会自动搬进新稿。
 
-PROFILE is an extension for explicit requests to rewrite or draft with a supplied, evidence-based author profile; the bundled SUN profile 1.1 is calibrated on the owner's public forum posts from 2009 to 2020. Load its separate I-Lang prompt and the selected profile. It preserves supported personal expression, dialect included, without fixed dialect or question quotas, and it never generates profanity. It prints a reader estimate first, and that estimate outranks the profile's genre defaults. Without an explicit PROFILE request, the original MARK workflow remains the default.
+PROFILE is an extension for explicit requests to rewrite or draft with a supplied, evidence-based author profile; the bundled SUN profile 1.1 is calibrated on the owner's public forum posts from 2009 to 2020. Load its separate iLang prompt and the selected profile. It preserves supported personal expression, dialect included, without fixed dialect or question quotas, and it never generates profanity. It prints a reader estimate first, and that estimate outranks the profile's genre defaults. Without an explicit PROFILE request, the original MARK workflow remains the default.
 
 原始对话和论坛语料分析保存在本地私有分析目录；此仓库的集成材料只需包含派生画像。静态文件检查不能证明写作效果已经得到本人认可，合格以本人认可为准。
 
@@ -57,7 +57,7 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.24028757 . Each release has its own version DOI; 1.6.1 is https://doi.org/10.5281/zenodo.24800261 , 1.6.0 is https://doi.org/10.5281/zenodo.24030185 , 1.5.1 is https://doi.org/10.5281/zenodo.24028758 . The citation format is in `CITATION.cff`; use "Cite this repository" on the GitHub page.
 
 ```text
-Zhu, Long Quan (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.6.1). iLang Inc. https://doi.org/10.5281/zenodo.24028757
+Zhu, Long Quan (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.6.2). iLang Inc. https://doi.org/10.5281/zenodo.24028757
 ```
 
 ## License

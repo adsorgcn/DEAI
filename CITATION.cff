@@ -27,8 +27,8 @@ authors:
 repository-code: "https://github.com/adsorgcn/DEAI"
 url: "https://github.com/adsorgcn/DEAI"
 license: MIT
-version: "1.6.1"
-date-released: "2026-12-03"
+version: "1.6.2"
+date-released: "2026-12-04"
 keywords:
   - iLang
   - DeAI
