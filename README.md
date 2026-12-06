@@ -57,7 +57,7 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.24028757 . Each release has its own version DOI; 1.6.1 is https://doi.org/10.5281/zenodo.24800261 , 1.6.0 is https://doi.org/10.5281/zenodo.24030185 , 1.5.1 is https://doi.org/10.5281/zenodo.24028758 . The citation format is in `CITATION.cff`; use "Cite this repository" on the GitHub page.
 
 ```text
-Zhu, Long Quan (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.6.2). iLang Inc. https://doi.org/10.5281/zenodo.24028757
+iLang Inc. (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.6.2). https://doi.org/10.5281/zenodo.24028757
 ```
 
 ## License
