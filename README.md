@@ -2,18 +2,19 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24028757.svg)](https://doi.org/10.5281/zenodo.24028757)
 
-默认 MARK 模式把 AI 初稿改成带你自己声音的文字。保底层删套话、调节奏、标出该由你亲自写的位置，只标，不替你写。基调层先算这篇大概率谁读，再把整篇的基调、案例和引文定到那个读者身上：读者在市井，就用最直白的话和人人见过的场面；读者在高知，就引诗词典故。指纹是方言，不是脏字。
+默认 MARK 模式把 AI 初稿改成带你自己声音的文字。保底层删套话、把全文收敛到定点（每个单元过五个测试，过不了就删，删掉的逐条列给你要回）、调节奏、标出该由你亲自写的位置，只标，不替你写。基调层先算这篇大概率谁读，再把整篇的基调、案例和引文定到那个读者身上：读者在市井，就用最直白的话和人人见过的场面；读者在高知，就引诗词典故。指纹是方言，不是脏字。
 
-The default MARK mode has a floor and a tone layer. The floor removes filler, restores rhythm and marks where your own voice belongs; it marks only, never writes for you. The tone layer estimates who will most likely read the piece and sets the register, the case domain and the quotation level to that reader. Dialect is the fingerprint, never profanity.
+The default MARK mode has a floor and a tone layer. The floor removes filler, converges the draft (every unit passes five tests or is removed and listed for you to put back), restores rhythm and marks where your own voice belongs; it marks only, never writes for you. The tone layer estimates who will most likely read the piece and sets the register, the case domain and the quotation level to that reader. Dialect is the fingerprint, never profanity.
 
 ## 默认用法 / Default use
 
 1. 打开 `prompt.md`，整篇复制到任何 AI。
 2. 粘贴你的初稿，前面加 `DeAI:`。
 3. 看输出第一行的读者估计，不对就一句话改。
-4. 看 `[💬]` `[🗣]` `[📝]` 标记，自己填；`[🎯]` 案例留或换。
+4. 看 `[💬]` `[🗣]` `[📝]` 标记，自己填；`[🎯]` 案例留或换；`[🎯 缺画面]` 处写你自己的画面。
+5. 正文后的收敛清单列了删掉的每一条，要回哪条一句话。
 
-Open `prompt.md`, paste it into any AI, then send your draft prefixed with `DeAI:`. Check the reader estimate on the first line and correct it in one sentence if needed. Fill the `[💬]` `[🗣]` `[📝]` markers yourself; keep or swap each `[🎯]` case.
+Open `prompt.md`, paste it into any AI, then send your draft prefixed with `DeAI:`. Check the reader estimate on the first line and correct it in one sentence if needed. Fill the `[💬]` `[🗣]` `[📝]` markers yourself; keep or swap each `[🎯]` case; write your own scene at each `[🎯 缺画面]`. The ledger after the text lists everything removed; put any of it back in one sentence.
 
 ## 个人写作 / Personal PROFILE mode
 
@@ -42,6 +43,10 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 
 ## 版本 / Version
 
+1.7.0：MARK 1.5.0，保底层加收敛算法：每个单元过五个测试（画面、唯一、增量、功能、不复述），过不了就删，一轮无删除为定点；删掉的逐条列在收敛清单，一句话可要回；缺画面处只标 [🎯 缺画面]，不替作者写。套话词表不动，PROFILE 1.2 不变。五个测试从番茄小说作家专区的文字自查课程收敛而来，取测试，不取小说域的实例。
+
+1.6.2：只改文档：DOI 徽章改概念 DOI 直链，README 一处品牌写法，SKILL 的 MARK 版本钉对。
+
 1.6.1：四个 .iml.md 用 IML 0.6 的参考编解码器（iml-protocol 0.6.2）重新编译，头部 #iml/0.6/ba5fde00dd69；iLang 正文一字未改。
 
 1.6.0：MARK 1.4.0，数字分两档：公共数字能搜就搜并带出处与日期，搜不到不写；个人数字没有算法，原文怎么写就怎么留，不估算，不留空给用户填。去掉 [📊] 标记。PROFILE 1.2 不变。
@@ -57,7 +62,7 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.24028757 . Each release has its own version DOI; 1.6.1 is https://doi.org/10.5281/zenodo.24800261 , 1.6.0 is https://doi.org/10.5281/zenodo.24030185 , 1.5.1 is https://doi.org/10.5281/zenodo.24028758 . The citation format is in `CITATION.cff`; use "Cite this repository" on the GitHub page.
 
 ```text
-iLang Inc. (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.6.2). https://doi.org/10.5281/zenodo.24028757
+iLang Inc. (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.7.0). https://doi.org/10.5281/zenodo.24028757
 ```
 
 ## License

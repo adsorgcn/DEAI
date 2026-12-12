@@ -5,9 +5,12 @@ abstract: >-
   DeAI is a prompt product written in iLang v5.0 that edits AI-drafted text
   into text carrying the author's own voice. Its default MARK mode has a floor
   and a weighted tone layer. The floor removes filler phrases in Chinese,
-  English, Japanese and Korean, restores rhythm, flags repeated structures and
-  over-complex sentences, and marks the positions where the author's own words
-  and dialect belong; it marks, it never writes them. The tone layer estimates
+  English, Japanese and Korean, converges the draft (every unit passes five
+  tests, picture, one, increment, function, no retelling, or is removed and
+  listed in a ledger the author can restore from), restores rhythm, flags
+  repeated structures and over-complex sentences, and marks the positions
+  where the author's own words, dialect and scenes belong; it marks, it never
+  writes them. The tone layer estimates
   who will most likely read the piece (peak register, spread, confidence),
   prints that estimate first for the author to correct, sets one base register
   at the peak, applies a case algorithm (one claim, one case, a specific scene,
@@ -25,8 +28,8 @@ authors:
 repository-code: "https://github.com/adsorgcn/DEAI"
 url: "https://github.com/adsorgcn/DEAI"
 license: MIT
-version: "1.6.2"
-date-released: "2026-12-04"
+version: "1.7.0"
+date-released: "2026-12-12"
 keywords:
   - iLang
   - DeAI

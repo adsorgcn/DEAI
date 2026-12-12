@@ -1,7 +1,7 @@
 ---
 name: DeAI
-version: 1.6.1
-description: "DeAI: Edit AI drafts using the default MARK workflow: a floor that removes filler, adjusts rhythm and marks places for the author's own expressions, plus a weighted tone layer that estimates who will read the piece and sets register, case domain and quotation level to that reader. Dialect is the fingerprint, never profanity. Explicit PROFILE requests use a supplied evidence-based author profile to rewrite or draft text. MARK supports Chinese, English, Japanese and Korean; PROFILE uses only the languages supported by its supplied evidence."
+version: 1.7.0
+description: "DeAI: Edit AI drafts using the default MARK workflow: a floor that removes filler, converges the draft (every unit passes five tests or is removed and listed), adjusts rhythm and marks places for the author's own expressions, plus a weighted tone layer that estimates who will read the piece and sets register, case domain and quotation level to that reader. Dialect is the fingerprint, never profanity. Explicit PROFILE requests use a supplied evidence-based author profile to rewrite or draft text. MARK supports Chinese, English, Japanese and Korean; PROFILE uses only the languages supported by its supplied evidence."
 author: iLang Inc.
 homepage: https://ilang.ai
 tags:
@@ -17,13 +17,15 @@ tags:
 ::ILANG::v5.0
 [TYPE:skill_router]
 [ID:DEAI-MODE-ROUTER-20261106]
-[BASE_VERSION:1.4.0]
+[BASE_VERSION:1.5.0]
 [EXTENSION_VERSION:1.2]
 [STATUS:calibrated_on_public_forum_corpus]
 
 ::RULE{route_before_loading}
   T:未显式选择个人 PROFILE 写作时 使用 MARK 默认模式 读取 prompt.md 按 DeAI: 前缀激活
-  T:MARK 1.4.0 分两层 保底层每稿必跑 基调层按读者估计的置信加权 置信高全跑 置信中只标案例位置 置信低只跑保底
+  T:MARK 1.5.0 分两层 保底层每稿必跑 基调层按读者估计的置信加权 置信高全跑 置信中只标案例位置 置信低只跑保底
+  T:保底层含收敛 每个单元过五个测试 画面 唯一 增量 功能 不复述 过不了就删 一轮无删除为定点 删掉的逐条列在正文后的收敛清单 用户一句话可要回 套话词表仍是保底
+  T:收敛只在缺画面处留标记 不替作者写画面 基调层置信高时在该处写可换的案例 置信中只标位置 置信低原样留给作者
   T:两种模式的输出第一行都是读者估计 峰值 跨度 置信 用户一句话可改 改了就按改后的重做基调
   T:指纹是方言不是脏字 两种模式都不生成粗口 方言在 MARK 只标位置 在 PROFILE 只用画像有证据的词
   T:数字分两档 公共数字能搜就搜并带出处与日期 搜不到不写 个人数字没有算法 原文怎么写就怎么留 不估算 不留空给用户填
@@ -55,6 +57,7 @@ DeAI is a writing quality tool that helps you edit AI drafts into text that carr
 ```text
 FLOOR (runs on every draft, guarantees a passable text):
   CLEAN:       Remove overused filler phrases. Built-in lists for Chinese (21), English (16), Japanese (10), Korean (8).
+  CONVERGE:    Every unit (modifier, metaphor, detail, sentence, paragraph) passes five tests or is removed: picture, one, increment, function, no retelling. The pass repeats until nothing more goes. Every removal is listed in a ledger after the text; put any of it back in one sentence.
   RESTRUCTURE: Vary sentence rhythm. Lead with opinions. Public figures looked up and written with source and date, or left as written; personal figures left as written, never estimated. Add rhetorical questions for natural tone.
   MARK:        Flag positions where your personal voice should go: [💬] your own words, [🗣] a word from your own dialect. YOU add the expressions; the tool only marks where.
 
@@ -99,8 +102,9 @@ Optionally specify a target platform for style-appropriate editing. DeAI will ex
 2. Paste your AI-drafted text with the prefix `DeAI:`, for example: "DeAI: [your text here]"
 3. Optionally add platform: "DeAI: [your text] target: WeChat"
 4. Read the first line, the reader estimate. If it is wrong, correct it in one sentence and the tone is redone
-5. Review the output. [💬] and [🗣] markers show where to add your own words; each [🎯] case can be kept or swapped
-6. Replace markers with your expressions, done
+5. Review the output. [💬] and [🗣] markers show where to add your own words; each [🎯] case can be kept or swapped; write your own scene at each [🎯 缺画面]
+6. The ledger after the text lists everything removed, verbatim. Put any of it back in one sentence
+7. Replace markers with your expressions, done
 
 ---
 
@@ -117,6 +121,7 @@ DeAI是一个写作编辑工具，帮你把AI初稿改成带有你个人风格�
 ```text
 保底层（每稿必跑，保证至少及格）：
   清理：删掉过度使用的套话。内置中文21个、英文16个、日文10个、韩文8个。
+  收敛：每个单元（修饰、比喻、细节、句、段）过五个测试，画面、唯一、增量、功能、不复述，过不了就删，删到一轮无删除为止。删掉的逐条列在正文后的收敛清单里，要回哪条一句话。
   重组：调节句子节奏、观点前置、公共数字查证后带出处写上（查不到就不动）、个人数字不动不估、加反问增加自然感。
   标注：标记应该加入你个人表达的位置。[💬] 你自己的话，[🗣] 你自己的方言。你自己加，工具只标位置。
 
@@ -141,8 +146,9 @@ DeAI是一个写作编辑工具，帮你把AI初稿改成带有你个人风格�
 2. 粘贴AI初稿，前面加 `DeAI:` 前缀，例如："DeAI: [粘贴文字]"
 3. 可选在末尾加："目标：微信"
 4. 先看第一行的读者估计，不对就一句话改，基调会重做
-5. 查看输出，[💬] 和 [🗣] 标记了应该加你自己表达的位置，[🎯] 案例留或换
-6. 替换标记，完成
+5. 查看输出，[💬] 和 [🗣] 标记了应该加你自己表达的位置，[🎯] 案例留或换，[🎯 缺画面] 处写你自己的画面
+6. 正文后的收敛清单列了删掉的每一条，要回哪条一句话
+7. 替换标记，完成
 
 ---
 
