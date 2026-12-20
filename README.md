@@ -1,6 +1,7 @@
 # DeAI
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24028757.svg)](https://doi.org/10.5281/zenodo.24028757)
+[![iLang in use](https://ilang.ai/api/pulse-badge)](https://ilang.ai/pulse/)
 
 默认 MARK 模式把 AI 初稿改成带你自己声音的文字。保底层删套话、把全文收敛到定点（每个单元过五个测试，过不了就删，删掉的逐条列给你要回）、调节奏、标出该由你亲自写的位置，只标，不替你写。基调层先算这篇大概率谁读，再把整篇的基调、案例和引文定到那个读者身上：读者在市井，就用最直白的话和人人见过的场面；读者在高知，就引诗词典故。指纹是方言，不是脏字。
 
