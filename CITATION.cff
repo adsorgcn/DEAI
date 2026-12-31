@@ -28,7 +28,7 @@ authors:
 repository-code: "https://github.com/adsorgcn/DEAI"
 url: "https://github.com/adsorgcn/DEAI"
 license: MIT
-version: "2.0.0"
+version: "2.0.1"
 date-released: 2027-01-01
 keywords:
   - iLang

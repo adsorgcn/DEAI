@@ -13,8 +13,8 @@ Version 2.0 changes the task. 1.x edited an AI draft toward a human voice while 
 
 | 文件 | 是什么 |
 |---|---|
-| `WRITE.ilang.md` | 2.0 写法本体：事实清单、最争议的判断、按人格一稿成文、不修补 |
-| `personas/CROSSOVER.ilang.md` | 证据人格 1.0.0：一位跨过很多行业、每次都被骂的中国互联网说话者的说话方式，12.8 万字公开访谈独白蒸出，不出现名字，不抄句子 |
+| `WRITE.ilang.md` / `WRITE.iml.md` | 2.0 写法本体：事实清单、最争议的判断、按人格一稿成文、不修补；同名 .iml.md 是 IML 0.6 编译版（iml-protocol 0.6.2，反编译回来逐行相同） |
+| `personas/CROSSOVER.ilang.md` / `.iml.md` | 证据人格 1.0.0：一位跨过很多行业、每次都被骂的中国互联网说话者的说话方式，12.8 万字公开访谈独白蒸出，不出现名字，不抄句子 |
 | `personas/README.md` | 人格怎么蒸：语料、代码计数、分块提证据、动作标注、上句接下句表、边界 |
 | `tools/` | 尺：`ruler.py` 结构项与动作占比区间、`label_moves.py` 句级动作标注、`move_stats.py` 与 `build_next_move.py` 转移表、`write.py` 参考实现 |
 
@@ -65,7 +65,9 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 
 ## 版本 / Version
 
-2.0.0：WRITE 模式（WRITE.ilang.md）：事实清单 → 最争议的判断 → 证据人格一稿成文 → 代码尺在几稿里挑，不修补；证据人格 CROSSOVER 1.0.0 与蒸人格的方法（personas/）；尺与参考实现（tools/）。MARK 1.5.0 与 PROFILE 1.2 不变，仍是改一段已写好文字时的路径。WRITE 与人格的 .iml.md 编译版随 2.0.1 补。
+2.0.1：补 WRITE.iml.md 与 personas/CROSSOVER.iml.md（IML 0.6 编译版，iml-protocol 0.6.2 参考编解码器，头部 #iml/0.6/ba5fde00dd69，反编译回来和 iLang 文件逐行相同）；正文一字未改。
+
+2.0.0：WRITE 模式（WRITE.ilang.md）：事实清单 → 最争议的判断 → 证据人格一稿成文 → 代码尺在几稿里挑，不修补；证据人格 CROSSOVER 1.0.0 与蒸人格的方法（personas/）；尺与参考实现（tools/）。MARK 1.5.0 与 PROFILE 1.2 不变，仍是改一段已写好文字时的路径。
 
 1.7.0：MARK 1.5.0，保底层加收敛算法：每个单元过五个测试（画面、唯一、增量、功能、不复述），过不了就删，一轮无删除为定点；删掉的逐条列在收敛清单，一句话可要回；缺画面处只标 [🎯 缺画面]，不替作者写。套话词表不动，PROFILE 1.2 不变。五个测试从番茄小说作家专区的文字自查课程收敛而来，取测试，不取小说域的实例。
 
