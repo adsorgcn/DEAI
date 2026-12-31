@@ -3,6 +3,27 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24028757.svg)](https://doi.org/10.5281/zenodo.24028757)
 [![iLang in use](https://ilang.ai/api/pulse-badge)](https://ilang.ai/pulse/)
 
+## 2.0：从事实重写，不改写 / 2.0: write from facts, do not edit
+
+2.0 换了题。1.x 把一篇 AI 初稿改得像人，守住全部信息只换口气，机器人流水线上跑出来的文章朱雀照样判 AI：信息本身就是机器签名，一篇正确、全面、谁也不得罪的调研汇编，人不会这么写。2.0 的做法是三步：先从材料提一份事实清单，选材料能撑住的最尖锐、最有争议、最让人想反驳的一个判断；再按一份证据人格一稿成文，数字最多留五个，一个案例讲成叙述，其余扔掉；尺是代码，只在几稿里挑一稿，不把差距喂回去修。修一轮更像机器，两次独立实验都是每修一轮更差。
+
+2027-01-01 的对照，同一篇流水线文章（朱雀原判 0 人工 / 1.00 AI，detect 82）：1.x 改写后 0.23 人工；2.0 用证据人格一稿成文，两稿分别 0.79 和 1.00 人工，detect 18。常量钉死：同一篇、同一事实清单、同一判断、同一模型同温度、同一把尺、同一个朱雀账号。朱雀只是参照，不是标准。
+
+Version 2.0 changes the task. 1.x edited an AI draft toward a human voice while keeping every fact; on an unattended pipeline the result still read as machine text, because the information itself is the signature: a correct, complete, inoffensive survey is not how a person writes. 2.0 does three things: extract a fact sheet and pick the single most controversial judgment the facts can carry; write one draft in an evidence-based persona, keeping at most five numbers and one case told as a story; let a code ruler pick among drafts instead of feeding gaps back for repair. Repair passes made every draft more machine-like in two independent runs.
+
+| 文件 | 是什么 |
+|---|---|
+| `WRITE.ilang.md` | 2.0 写法本体：事实清单、最争议的判断、按人格一稿成文、不修补 |
+| `personas/CROSSOVER.ilang.md` | 证据人格 1.0.0：一位跨过很多行业、每次都被骂的中国互联网说话者的说话方式，12.8 万字公开访谈独白蒸出，不出现名字，不抄句子 |
+| `personas/README.md` | 人格怎么蒸：语料、代码计数、分块提证据、动作标注、上句接下句表、边界 |
+| `tools/` | 尺：`ruler.py` 结构项与动作占比区间、`label_moves.py` 句级动作标注、`move_stats.py` 与 `build_next_move.py` 转移表、`write.py` 参考实现 |
+
+用法：把 `WRITE.ilang.md` 和 `personas/CROSSOVER.ilang.md` 一起给 AI，再给材料。要稳就让它独立出两稿，用 `tools/` 量，挑一稿。换人格照 `personas/README.md` 蒸一份自己的。
+
+Use: give the AI `WRITE.ilang.md` together with `personas/CROSSOVER.ilang.md`, then the material. For a stable result ask for two independent drafts, measure them with `tools/`, keep one. To change the voice, distil your own persona as described in `personas/README.md`.
+
+## 1.x：改写与个人画像（仍可用）/ 1.x editing modes (still available)
+
 默认 MARK 模式把 AI 初稿改成带你自己声音的文字。保底层删套话、把全文收敛到定点（每个单元过五个测试，过不了就删，删掉的逐条列给你要回）、调节奏、标出该由你亲自写的位置，只标，不替你写。基调层先算这篇大概率谁读，再把整篇的基调、案例和引文定到那个读者身上：读者在市井，就用最直白的话和人人见过的场面；读者在高知，就引诗词典故。指纹是方言，不是脏字。
 
 The default MARK mode has a floor and a tone layer. The floor removes filler, converges the draft (every unit passes five tests or is removed and listed for you to put back), restores rhythm and marks where your own voice belongs; it marks only, never writes for you. The tone layer estimates who will most likely read the piece and sets the register, the case domain and the quotation level to that reader. Dialect is the fingerprint, never profanity.
@@ -44,6 +65,8 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 
 ## 版本 / Version
 
+2.0.0：WRITE 模式（WRITE.ilang.md）：事实清单 → 最争议的判断 → 证据人格一稿成文 → 代码尺在几稿里挑，不修补；证据人格 CROSSOVER 1.0.0 与蒸人格的方法（personas/）；尺与参考实现（tools/）。MARK 1.5.0 与 PROFILE 1.2 不变，仍是改一段已写好文字时的路径。WRITE 与人格的 .iml.md 编译版随 2.0.1 补。
+
 1.7.0：MARK 1.5.0，保底层加收敛算法：每个单元过五个测试（画面、唯一、增量、功能、不复述），过不了就删，一轮无删除为定点；删掉的逐条列在收敛清单，一句话可要回；缺画面处只标 [🎯 缺画面]，不替作者写。套话词表不动，PROFILE 1.2 不变。五个测试从番茄小说作家专区的文字自查课程收敛而来，取测试，不取小说域的实例。
 
 1.6.2：只改文档：DOI 徽章改概念 DOI 直链，README 一处品牌写法，SKILL 的 MARK 版本钉对。
@@ -63,7 +86,7 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.24028757 . Each release has its own version DOI; 1.7.0 is https://doi.org/10.5281/zenodo.25134851 , 1.6.2 is https://doi.org/10.5281/zenodo.24812923 , 1.6.1 is https://doi.org/10.5281/zenodo.24800261 , 1.6.0 is https://doi.org/10.5281/zenodo.24030185 , 1.5.1 is https://doi.org/10.5281/zenodo.24028758 . The citation format is in `CITATION.cff`; use "Cite this repository" on the GitHub page.
 
 ```text
-iLang Inc. (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.7.0). https://doi.org/10.5281/zenodo.24028757
+iLang Inc. (2027). DeAI: write from facts with one controversial judgment and an evidence-based persona (2.0.0). https://doi.org/10.5281/zenodo.24028757
 ```
 
 ## License

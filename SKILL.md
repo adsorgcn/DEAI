@@ -1,7 +1,7 @@
 ---
 name: DeAI
-version: 1.7.0
-description: "DeAI: Edit AI drafts using the default MARK workflow: a floor that removes filler, converges the draft (every unit passes five tests or is removed and listed), adjusts rhythm and marks places for the author's own expressions, plus a weighted tone layer that estimates who will read the piece and sets register, case domain and quotation level to that reader. Dialect is the fingerprint, never profanity. Explicit PROFILE requests use a supplied evidence-based author profile to rewrite or draft text. MARK supports Chinese, English, Japanese and Korean; PROFILE uses only the languages supported by its supplied evidence."
+version: 2.0.0
+description: "DeAI 2.0: Write from facts: extract a fact sheet, pick the most controversial judgment the facts can carry, and write one draft in an evidence-based persona (no repair pass; a code ruler picks among drafts). The 1.x modes stay: edit AI drafts using the MARK workflow: a floor that removes filler, converges the draft (every unit passes five tests or is removed and listed), adjusts rhythm and marks places for the author's own expressions, plus a weighted tone layer that estimates who will read the piece and sets register, case domain and quotation level to that reader. Dialect is the fingerprint, never profanity. Explicit PROFILE requests use a supplied evidence-based author profile to rewrite or draft text. MARK supports Chinese, English, Japanese and Korean; PROFILE uses only the languages supported by its supplied evidence."
 author: iLang Inc.
 homepage: https://ilang.ai
 tags:
@@ -16,12 +16,14 @@ tags:
 ```ilang
 ::ILANG::v5.0
 [TYPE:skill_router]
-[ID:DEAI-MODE-ROUTER-20261106]
-[BASE_VERSION:1.5.0]
+[ID:DEAI-MODE-ROUTER-20270101]
+[BASE_VERSION:2.0.0]
 [EXTENSION_VERSION:1.2]
 [STATUS:calibrated_on_public_forum_corpus]
 
 ::RULE{route_before_loading}
+  T:用户给素材要一篇文章 或流水线无人值守写稿 用 WRITE 模式 读取 WRITE.ilang.md 与 personas/CROSSOVER.ilang.md 先出事实清单与最争议的判断 再一稿成文 不修补 用 tools/ 的尺在几稿里挑
+  T:用户给一段已写好的文字要改 仍用 MARK 默认模式 读取 prompt.md 按 DeAI: 前缀激活
   T:未显式选择个人 PROFILE 写作时 使用 MARK 默认模式 读取 prompt.md 按 DeAI: 前缀激活
   T:MARK 1.5.0 分两层 保底层每稿必跑 基调层按读者估计的置信加权 置信高全跑 置信中只标案例位置 置信低只跑保底
   T:保底层含收敛 每个单元过五个测试 画面 唯一 增量 功能 不复述 过不了就删 一轮无删除为定点 删掉的逐条列在正文后的收敛清单 用户一句话可要回 套话词表仍是保底

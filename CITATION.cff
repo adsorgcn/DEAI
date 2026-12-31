@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use DeAI, please cite it as below."
-title: "DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile"
+title: "DeAI: write from facts with one controversial judgment and an evidence-based persona; 1.x editing modes kept"
 abstract: >-
   DeAI is a prompt product written in iLang v5.0 that edits AI-drafted text
   into text carrying the author's own voice. Its default MARK mode has a floor
@@ -28,8 +28,8 @@ authors:
 repository-code: "https://github.com/adsorgcn/DEAI"
 url: "https://github.com/adsorgcn/DEAI"
 license: MIT
-version: "1.7.0"
-date-released: "2026-12-12"
+version: "2.0.0"
+date-released: 2027-01-01
 keywords:
   - iLang
   - DeAI
